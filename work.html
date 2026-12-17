@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work by Lenin Shinedima</title>
+<meta name="description" content="Tracing, encryption, restarts and releases: tools Lenin Shinedima has built or helped build.">
+<meta property="og:title" content="Work by Lenin Shinedima">
+<meta property="og:description" content="Tracing, encryption, restarts and releases: tools Lenin Shinedima has built or helped build.">
+<!-- TODO once the domain is known: canonical link, og:url and og:image (og.png). -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.power { max-width: 30rem; margin-top: 1.75rem; }
+.power button { display: flex; align-items: center; gap: 0.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.power button[aria-disabled=true] { cursor: progress; }
+.track { width: 5rem; height: 2.75rem; padding: 0.3rem; border-radius: 99px; background: var(--ink); transition: background 200ms; }
+.knob { display: block; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: var(--ground); transition: transform 200ms; }
+[aria-checked=true] .track { background: #D70015; }
+[aria-checked=true] .knob { background: #FFFFFF; transform: translateX(2.25rem); }
+.power ul { display: grid; gap: 0.4rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.power li { display: flex; justify-content: space-between; align-items: center; padding: 0.45em 0.8em; border: 3px solid var(--ink); font-family: "Anybody", system-ui, sans-serif; font-weight: 800; font-stretch: 75%; transition: font-stretch 450ms cubic-bezier(0.2, 0.9, 0.2, 1), background 250ms, color 250ms; }
+.power li.on { background: var(--ink); color: var(--ground); font-stretch: 130%; }
+.state { font-stretch: 75%; }
+.power #power-status { min-height: 3em; margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { .track, .knob, .power li { transition: none; } }
+</style>
+</head>
+<body class="white">
+<nav aria-label="Main">
+  <a class="logo" href="index.html" aria-label="LS, home"><span>L</span><span>S</span></a>
+  <a href="work.html" aria-current="page">Work</a>
+  <a href="about.html">About</a>
+  <a href="setup.html">Setup</a>
+  <a href="https://www.linkedin.com/in/leninmodino/">LinkedIn</a>
+</nav>
+<main>
+  <h1 class="page-title">Work</h1>
+  <p>Tools I’ve built or helped build at Instant Payments Namibia. They’re used behind the scenes, so there’s nothing to download, but here’s what they do.</p>
+
+  <div class="jobs">
+    <article>
+      <h2>Where did it go?</h2>
+      <p>A web tool that follows one transaction through every step it took, so you can see where it got stuck without digging through log files. Built with my team.</p>
+    </article>
+    <article>
+      <h2>Locks for banks</h2>
+      <p>A desktop app that helps banks work with encrypted files, with a short guide built in.</p>
+    </article>
+    <article>
+      <h2>Off and on again</h2>
+      <div>
+        <p>Automation that shuts down and restarts whole systems in the right order, so nobody has to do it by hand, server by server. Built with my team.</p>
+        <div class="power">
+          <button id="power" type="button" role="switch" aria-checked="true" aria-describedby="power-status"><span class="track"><span class="knob"></span></span>Power</button>
+          <ul id="parts">
+            <li class="on"><span>Front door</span><span class="state">On</span></li>
+            <li class="on"><span>Apps</span><span class="state">On</span></li>
+            <li class="on"><span>Messages</span><span class="state">On</span></li>
+            <li class="on"><span>Storage</span><span class="state">On</span></li>
+          </ul>
+          <p id="power-status" role="status">A pretend system, up and running. Go on, switch it off.</p>
+        </div>
+      </div>
+    </article>
+    <article>
+      <h2>Out the door</h2>
+      <p>Pipelines that build, pack and deploy our projects the same way every time.</p>
+    </article>
+  </div>
+
+  <p class="next">That’s the work. <a href="about.html">Meet the person behind it</a>.</p>
+</main>
+<script>
+// Off goes from the front door down to storage. On goes the other way, so
+// nothing starts before the thing it depends on.
+(() => {
+  const button = document.getElementById('power'), status = document.getElementById('power-status');
+  const parts = [...document.querySelectorAll('#parts li')];
+  let busy = false;
+  button.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const on = button.getAttribute('aria-checked') !== 'true';
+    button.setAttribute('aria-checked', on);
+    button.setAttribute('aria-disabled', 'true');
+    status.textContent = on ? 'Starting from the bottom…' : 'Stopping from the top…';
+    for (const part of on ? [...parts].reverse() : parts) {
+      await new Promise(done => setTimeout(done, 650));
+      part.classList.toggle('on', on);
+      part.querySelector('.state').textContent = on ? 'On' : 'Off';
+    }
+    status.textContent = on
+      ? 'Back up. Storage first, front door last, so nothing started before the thing it needs.'
+      : 'All off. The front door closed first, so nobody was cut off halfway. Now bring it back.';
+    button.removeAttribute('aria-disabled');
+    busy = false;
+  });
+})();
+</script>
+</body>
+</html>

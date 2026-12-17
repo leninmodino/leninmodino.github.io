@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Lenin Shinedima</title>
+<meta name="description" content="Lenin Modino Shinedima has spent seven years building software in Namibia, five of them in banking and finance.">
+<meta property="og:title" content="About Lenin Shinedima">
+<meta property="og:description" content="Lenin Modino Shinedima has spent seven years building software in Namibia, five of them in banking and finance.">
+<!-- TODO once the domain is known: canonical link, og:url and og:image (og.png). -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero { position: relative; }
+.photo { position: relative; width: 100%; max-width: 30rem; aspect-ratio: 4 / 5; margin-left: auto; overflow: hidden; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wall { filter: brightness(0.42); scale: 1.16; }
+.person { position: absolute; right: 0; top: 0; width: min(100%, 30rem); height: auto; }
+.hero h1 { position: absolute; top: -0.12em; left: -0.03em; margin: 0; font-size: 22vw; font-stretch: 100%; line-height: 1; white-space: nowrap; }
+.hero p { margin-top: 2rem; }
+@media (min-width: 900px) {
+  .hero h1 { top: -0.13em; font-size: 21vw; font-stretch: 125%; }
+  .hero p { position: absolute; left: 0; bottom: 0; width: calc(100% - 33rem); margin: 0; }
+}
+/* Scrolling moves each layer at its own speed: wall slowest, word next, person with the page. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wall, .hero h1 { animation: lag linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .wall { --lag: 7%; }
+    .hero h1 { --lag: 38%; }
+  }
+}
+@keyframes lag { to { translate: 0 var(--lag); } }
+</style>
+</head>
+<body class="black">
+<nav aria-label="Main">
+  <a class="logo" href="index.html" aria-label="LS, home"><span>L</span><span>S</span></a>
+  <a href="work.html">Work</a>
+  <a href="about.html" aria-current="page">About</a>
+  <a href="setup.html">Setup</a>
+  <a href="https://www.linkedin.com/in/leninmodino/">LinkedIn</a>
+</nav>
+<main>
+  <div class="hero">
+    <div class="photo"><img class="wall" src="lenin-wall.webp" alt=""></div>
+    <h1 class="page-title">About</h1>
+    <img class="person" src="lenin-person.webp" width="720" height="900" alt="Lenin Shinedima in a dark suit and tie">
+    <p>I’m Lenin Modino Shinedima. I’ve spent seven years building software in Namibia, five of them in banking and finance. I care about software that stays reliable when real money moves through it.</p>
+  </div>
+
+  <div class="jobs">
+    <article>
+      <h2>Instant Payments <br>Namibia</h2>
+      <div>
+        <p><strong>Senior Specialist: Developer, June 2026 to now</strong></p>
+        <p>I build tools that show the team how everything is running, and the automation that ships it and keeps it going. I also help banks and wallet providers test before they go live.</p>
+      </div>
+    </article>
+    <article>
+      <h2>FNB Namibia</h2>
+      <div>
+        <p><strong>Software Developer, July 2023 to June 2026</strong></p>
+        <p>I built banking software and brought older applications up to modern security standards. I also mentored junior developers and coached Scrum teams.</p>
+      </div>
+    </article>
+    <article>
+      <h2>Capricorn Group</h2>
+      <div>
+        <p><strong>Intermediate Software Developer, December 2021 to July 2023</strong></p>
+        <p>I built and looked after software for the group’s card platform, including merchant settlement and billing.</p>
+      </div>
+    </article>
+    <article>
+      <h2>Where I started</h2>
+      <div>
+        <p><strong>2019 to 2021</strong></p>
+        <p>Software work at Kulaumone IT Solutions and Pupkewitz Group, and a short spell in data analysis at The Document Warehouse.</p>
+      </div>
+    </article>
+    <article>
+      <h2>What I studied</h2>
+      <div>
+        <p><strong>Computer Science (Software Development), Namibia University of Science and Technology</strong></p>
+        <p>I’m also a Certified SAFe 5 Practitioner with a Lean Six Sigma White Belt. At the moment I’m teaching myself more about networking and systems engineering.</p>
+      </div>
+    </article>
+    <article>
+      <h2>How I work <br>with people</h2>
+      <div>
+        <p>I mentor junior developers and have supervised students’ projects. I ask questions rather than hand out answers, so people learn to solve problems on their own.</p>
+      </div>
+    </article>
+  </div>
+
+  <p class="next">That’s the history. <a href="work.html">See what I’ve made lately</a>.</p>
+</main>
+<script src="light.js"></script>
+</body>
+</html>
