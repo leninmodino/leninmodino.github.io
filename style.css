@@ -13,3 +13,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Motion. The head script sets .fx only for people who haven't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  header > a:first-child { view-transition-name: logo; }
+}
+.fx main article, .fx [aria-label="Pages"] > a { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.fx main article.in, .fx [aria-label="Pages"] > a.in { opacity: 1; transform: none; }
+.fx [data-run] > * { opacity: 0.2; transition: opacity 350ms ease; }
+.fx [data-run].in > * { opacity: 1; }
+.fx .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s 300ms cubic-bezier(.6, 0, .2, 1) forwards; }
+.fx .pop { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop 500ms 1.6s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+.fx .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-in-out infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { transform: scale(1); } }
+@keyframes ring { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.05); } }
